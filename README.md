@@ -10,10 +10,20 @@
 - **自动评分**：最后由评委角色对所有观点打分并给出最终结论
 - **自定义角色**：可以定义任意角色和性格
 - **背景文件**：可以让 AI 先读取指定文件再开始讨论
+- **失败重试**：子进程异常时自动重试 1 次
+- **进度反馈**：实时显示每个角色的发言进度
 
 ## 安装
 
-将扩展目录复制到 pi 的扩展目录下：
+### 通过 pi install（推荐）
+
+```bash
+pi install https://github.com/958877748/chat-group-extension
+```
+
+安装后执行 `/reload` 或重启 pi 即可使用。
+
+### 手动安装
 
 ```bash
 # Windows (PowerShell)
@@ -68,8 +78,8 @@ cp /path/to/chat-group-extension/index.ts ~/.pi/agent/extensions/chat-group/inde
 | `roles` | Role[] | ❌ | 自定义角色列表。不填则使用默认角色 |
 | `rounds` | number | ❌ | 讨论轮数（不含评分轮）。默认 2，最大 5 |
 | `context_files` | string[] | ❌ | 让 AI 先读取的背景文件路径 |
-| `max_length` | number | ❌ | 每次发言最大字符数。默认 2000 |
-| `model` | string | ❌ | 指定子进程使用的模型（默认用当前模型） |
+| `max_length` | number | ❌ | 每次发言最大字符数。默认 2000，范围 500-8000 |
+| `model` | string | ❌ | 指定模型（格式：`provider/id`，默认用当前会话模型） |
 
 ## 默认角色
 
@@ -91,3 +101,15 @@ cp /path/to/chat-group-extension/index.ts ~/.pi/agent/extensions/chat-group/inde
 - 讨论轮数越多、角色越多，耗时和成本越高
 - 子进程的 `cwd` 与当前会话一致，相对路径的文件读取正常生效
 - 按 `Ctrl+C` 可以中断讨论（会终止所有子进程）
+
+## 改进历史
+
+### v1.0.0
+
+- 初始版本：多角色讨论 + 评委评分
+- 失败重试：子进程异常时自动重试 1 次
+- 进度反馈：实时显示每个角色的发言进度和状态
+- 模型格式：正确处理 provider/id 格式，避免重复斜杠
+- Windows 兼容：加固子进程启动逻辑
+- 资源清理：使用 `rmSync` 替代废弃的 `rmdirSync`
+- 包声明：添加 `package.json` 声明依赖关系

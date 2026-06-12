@@ -1,0 +1,15 @@
+{
+  "name": "chat-group-extension",
+  "version": "1.0.0",
+  "description": "pi 多 AI 讨论组扩展 - 让多个 AI 角色针对一个问题进行多轮讨论",
+  "type": "module",
+  "keywords": ["pi-package"],
+  "pi": {
+    "extensions": ["./index.ts"]
+  },
+  "peerDependencies": {
+    "@earendil-works/pi-coding-agent": "*",
+    "@earendil-works/pi-tui": "*",
+    "typebox": "*"
+  }
+}
